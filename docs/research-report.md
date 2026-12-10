@@ -2,9 +2,13 @@
 
 **—— 以可观测多智能体编排与可复算评分为核心的 AI Commerce Studio**
 
+> **项目地址**：https://github.com/lizimu2007/businessskills
+
 | 项目 | 内容 |
 | --- | --- |
+| 报告日期 | 2026-12-10 |
 | 研究对象 | AI Commerce Studio（模拟 AI 电商平台） |
+| GitHub 仓库 | https://github.com/lizimu2007/businessskills |
 | 技术栈 | Python 3.11 / FastAPI / SQLAlchemy / SQLite / React 18 / TypeScript / Vite / Tailwind CSS / ECharts / PyInstaller |
 | 交付形态 | 源码工程 + Windows 免安装单文件应用 + 10 张真实界面截图 |
 | 研究性质 | 设计科学研究（Design Science）与工程实证，不包含受控用户实验 |
@@ -348,6 +352,11 @@ stateDiagram-v2
 
 ### 4.1 直接运行（Windows 免安装版）
 
+项目源码与发行版地址：
+
+- GitHub 仓库：https://github.com/lizimu2007/businessskills
+- GitHub Releases：https://github.com/lizimu2007/businessskills/releases/latest
+
 当前工作区已经构建好可直接双击的应用：
 
 - `release\AICommerceStudio.exe`（约 24.5 MB）
@@ -642,7 +651,7 @@ npm run check:exe  # 打包版
 - **打包版仅 Windows x64**：未签名，SmartScreen 可能提示；首次启动需 2–5 秒解压。
 - **截图/浏览器验收依赖 Chrome/Edge**：应用运行本身不需要浏览器自动化。
 - **Python 版本**：验证于 3.11.8；3.12/3.13 理论兼容，未验证 3.14 alpha。
-- **本机验证边界**：开发机为 Windows；PowerShell 脚本已做语法检查，等价命令已实际运行；本机没有 bash/git，`*.sh` 与 GitHub 推送未在本机执行。
+- **本机验证边界**：开发机为 Windows；PowerShell 脚本已做语法检查，等价命令已实际运行；本机没有 bash，`*.sh` 只做人工/语法审阅。GitHub 推送已通过 GitHub Desktop 内置 Git 完成，系统级 `git` 未加入 PATH。
 
 ---
 

@@ -417,6 +417,19 @@ cd ai-commerce-studio
 
 实际结果：PyInstaller 6.22.3 + Python 3.11.8 构建成功，生成 `release\AICommerceStudio.exe`（约 24.5 MB）与 `release\AICommerceStudio-portable.zip`；打包版在真实浏览器中通过工作台、运行详情、Agent 页面验收，DeepSeek 无 Key 时显式降级为 Mock。
 
+### 导出研究报告 PDF
+
+```powershell
+.\scripts\export-report.ps1
+```
+
+该脚本使用 Python Markdown 生成排版 HTML，再由 Playwright + Chrome 打印 A4 PDF，输出：
+
+- `docs\research-report.pdf`
+- 桌面 `AI Commerce Studio 研究报告.pdf`
+
+要求：已安装 backend venv、`frontend/node_modules`，以及 Chrome/Edge；脚本会自动安装 `requirements-docs.txt`。
+
 ---
 
 ## 目录结构
@@ -468,7 +481,8 @@ ai-commerce-studio/
 │   │   ├── capture.mjs             # Playwright 截图 + 页面断言
 │   │   ├── ui-smoke.mjs            # 端到端：启动/重算/建 Agent/编排
 │   │   ├── ui-checks.mjs           # 抽屉/版本/单测/设置/对比/移动端
-│   │   └── check-packaged.mjs      # 打包版 exe 的真实浏览器验收
+│   │   ├── check-packaged.mjs      # 打包版 exe 的真实浏览器验收
+│   │   └── print-report-pdf.mjs    # 研究报告 HTML → A4 PDF
 │   ├── index.html
 │   ├── package.json
 │   ├── package-lock.json
@@ -477,6 +491,7 @@ ai-commerce-studio/
 │   └── .env.example
 ├── docs/
 │   ├── research-report.md          # 研究背景、设计、使用方式、实验结果
+│   ├── research-report.pdf         # 排版后的 PDF 报告
 │   ├── architecture.md             # 架构、状态机、公式、扩展点
 │   ├── api.md                      # 请求/响应示例、错误码
 │   ├── packaged-app.md             # 免安装版启动/数据/重置/打包说明
@@ -487,7 +502,9 @@ ai-commerce-studio/
 │   ├── start-frontend.ps1 / .sh
 │   ├── start-all.ps1 / .sh
 │   ├── start-app.ps1               # 启动打包版
-│   └── build-exe.ps1               # 构建 exe + 便携 zip
+│   ├── build-exe.ps1               # 构建 exe + 便携 zip
+│   ├── build_report_html.py        # Markdown → 排版 HTML
+│   └── export-report.ps1           # HTML → PDF 并复制到桌面
 ├── release/                        # 本地构建产物（gitignore）
 │   ├── AICommerceStudio.exe
 │   ├── AICommerceStudio-portable.zip
@@ -495,7 +512,8 @@ ai-commerce-studio/
 ├── .env.example
 ├── .gitignore
 ├── LICENSE
-└── README.md
+├── README.md
+└── requirements-docs.txt           # 研究报告 PDF 导出依赖
 ```
 
 ---
@@ -607,7 +625,7 @@ git status
 3. 将整个目录拖拽到 GitHub 上传页，或使用 GitHub Desktop；
 4. 提交后确认 README 图片路径为 `docs/screenshots/...`。
 
-> 本环境未安装 git CLI，因此上述命令未在此机器实际执行；仓库内容与忽略规则已就绪。安装 Git 后按步骤执行即可。
+> 仓库已通过 GitHub Desktop 自带 Git 推送到 `lizimu2007/businessskills`。本机未把系统级 `git` 加入 PATH，但 GitHub Desktop 内置 Git 与凭据可正常完成提交/推送；安装 Git 后仍可使用标准命令更新。
 
 ---
 
@@ -627,13 +645,14 @@ git status
 - **打包版仅 Windows x64**：未做代码签名，首次运行 SmartScreen 可能提示未知发布者；PyInstaller 单文件首次启动需 2–5 秒解压，杀毒软件偶发误报。
 - **打包产物不提交 Git**：`release/`、`build/`、`*.exe`、`*.lnk` 已忽略；GitHub 仓库需自行运行 `scripts\build-exe.ps1`，或把 exe/zip 上传到 GitHub Releases。
 - **Python 版本**：验证于 3.11.8；3.12/3.13 理论兼容，未在 3.14 alpha 上验证。
-- **本机验证边界**：开发机为 Windows，与脚本等价的启动命令已实际跑通，PowerShell 脚本已通过语法检查；本机没有 bash 与 git，`*.sh` 只做人工/语法审阅，GitHub 推送未在本机执行。
+- **本机验证边界**：开发机为 Windows，与脚本等价的启动命令已实际跑通，PowerShell 脚本已通过语法检查；本机没有 bash，`*.sh` 只做人工/语法审阅。GitHub 推送已通过 GitHub Desktop 内置 Git 完成，但系统级 `git` 未加入 PATH。
 
 ---
 
 ## 文档
 
 - [研究报告](docs/research-report.md)：研究背景、研究问题、系统设计、使用方式、实验结果与讨论。
+- [研究报告 PDF](docs/research-report.pdf)：排版后的 A4 PDF 版本。
 - [架构设计](docs/architecture.md)：数据模型、状态机、降级契约、评分公式、扩展点。
 - [API 参考](docs/api.md)：请求/响应示例、SSE 格式、错误码。
 - [免安装版说明](docs/packaged-app.md)：双击启动、数据目录、重置、DeepSeek 与打包说明。

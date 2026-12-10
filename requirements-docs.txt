@@ -1,0 +1,3 @@
+# Report/PDF tooling (not required by the runtime app or exe build)
+markdown==3.11.4
+pypdf==7.3.1
