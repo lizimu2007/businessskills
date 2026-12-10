@@ -1,0 +1,6 @@
+2026-12-10 16:48:18,928 INFO launcher - Starting AI Commerce Studio on port 8000 (data=C:\Users\lizim\Desktop\商业技能应用\ai-commerce-studio\backend\data)
+2026-12-10 16:48:18,984 INFO uvicorn.error - Started server process [202280]
+2026-12-10 16:48:18,984 INFO uvicorn.error - Waiting for application startup.
+2026-12-10 16:48:19,007 INFO ai-commerce-studio - 数据库就绪，种子数据补全：{'users': 0, 'products': 0, 'agents': 0, 'goals': 0, 'demo_runs': 0}
+2026-12-10 16:48:19,007 INFO uvicorn.error - Application startup complete.
+2026-12-10 16:48:19,007 INFO uvicorn.error - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
